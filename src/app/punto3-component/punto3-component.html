@@ -1,0 +1,28 @@
+<div class="container mt-4 text-center">
+  <h2 class="mb-4">Juego de Memoria</h2>
+
+  <div class="mb-4">
+    <button class="btn btn-success me-2" (click)="iniciarJuego()" [disabled]="juegoIniciado">INICIAR</button>
+    <button class="btn btn-danger me-2" (click)="reiniciar()">REINICIAR</button>
+    <button class="btn btn-primary" (click)="habilitarIntento()" [disabled]="!juegoIniciado || habilitadoParaVoltear">
+      INTENTAR
+    </button>
+  </div>
+
+  <div class="row justify-content-center">
+    <div class="col-12 mb-3">
+      <span class="badge bg-warning text-dark fs-5">Intentos: {{ intentosRestantes }}</span>
+    </div>
+
+    <div class="col-3 mb-3" *ngFor="let carta of tablero">
+      <div class="card memory-card shadow-sm" (click)="voltearCarta(carta)" [class.bg-light]="!carta.visible"
+        [class.bg-white]="carta.visible">
+
+        <div class="card-body d-flex align-items-center justify-content-center" style="height: 100px; cursor: pointer;">
+          <h2 *ngIf="carta.visible || carta.descubierta">{{ carta.valor }}</h2>
+          <h2 *ngIf="!carta.visible && !carta.descubierta" class="text-muted">?</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

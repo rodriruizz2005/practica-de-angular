@@ -1,0 +1,63 @@
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-md-4 mb-3" *ngFor="let p of productos">
+      <div class="card">
+        <img [src]="p.img" class="card-img-top" alt="producto">
+        <div class="card-body">
+          <h5>{{ p.nombre }}</h5>
+          <p>{{ p.descripcion }}</p>
+          <p class="fw-bold">{{ p.precio | currency }}</p>
+          <button class="btn btn-success w-100" (click)="agregarAlCarrito(p)">
+            Agregar al carrito
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn btn-info mt-3" data-bs-toggle="modal" data-bs-target="#carritoModal">
+    Ver Carrito ({{ carrito.length }})
+  </button>
+
+  <div class="modal fade" id="carritoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Check Out</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+
+          <div *ngFor="let item of carrito" class="row align-items-center mb-3 border-bottom pb-2">
+            <div class="col-3">
+              <img [src]="item.img" class="img-fluid rounded" alt="item">
+            </div>
+            <div class="col-5">
+              <h6 class="mb-0">{{ item.nombre }}</h6>
+              <small class="text-muted">{{ item.precio | currency }}</small>
+            </div>
+            <div class="col-4">
+              <div class="input-group input-group-sm">
+                <button class="btn btn-outline-secondary" (click)="decrementar(item)">-</button>
+                <span class="input-group-text bg-white px-3">{{ item.cantidad }}</span>
+                <button class="btn btn-outline-secondary" (click)="incrementar(item)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div *ngIf="carrito.length === 0" class="text-center py-4">
+            <p class="text-muted">El carrito está vacío</p>
+          </div>
+
+        </div>
+        <div class="modal-footer flex-column">
+          <div class="d-flex justify-content-between w-100 mb-3">
+            <h5>Total:</h5>
+            <h5>{{ total | currency }}</h5>
+          </div>
+          <button type="button" class="btn btn-primary w-100 py-2">Check Out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

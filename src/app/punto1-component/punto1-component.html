@@ -1,0 +1,19 @@
+<div class="container mt-4">
+  <div class="card mx-auto" style="max-width: 500px;">
+    <img [src]="eventos[indice].img" class="card-img-top" [alt]="eventos[indice].nombre">
+
+    <div class="card-body text-center">
+      <h5 class="card-title">{{ eventos[indice].nombre }}</h5>
+      <p class="card-text">{{ eventos[indice].descripcion }}</p>
+
+      <div class="d-flex justify-content-between">
+        <button class="btn btn-primary" (click)="anterior()" [disabled]="indice === 0">
+          Anterior
+        </button>
+        <button class="btn btn-primary" (click)="siguiente()" [disabled]="indice === eventos.length - 1">
+          Siguiente
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,13 @@
+.memory-card {
+  transition: transform 0.3s;
+  border: 2px solid #dee2e6;
+}
+
+.memory-card:hover {
+  transform: scale(1.05);
+}
+
+.bg-light {
+  background-color: #e9ecef !important;
+  /* Color para carta tapada [cite: 54] */
+}
